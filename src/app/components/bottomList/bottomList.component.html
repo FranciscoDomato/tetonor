@@ -1,0 +1,9 @@
+<div class="mt-8 flex border border-black bg-white shadow-md overflow-x-auto max-w-full">
+  @for (val of strip(); track val) {
+    <div
+      class="min-w-8 h-8 flex items-center justify-center font-bold border-r text-sm sm:text-base border-black"
+    >
+      {{ val !== null ? val : '' }}
+    </div>
+  }
+</div>
