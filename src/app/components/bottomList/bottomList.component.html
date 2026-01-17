@@ -7,14 +7,14 @@
         [value]="val ?? ''"
         (input)="updateValue(i, $event)"
         (contextmenu)="valueUsed(i, $event)"
-        class="w-6 h-6 text-center font-bold border-r text-xs p-0 focus:outline-none
+        class="w-6 h-6 text-center border-r text-xs p-0 focus:outline-none
           [-moz-appearance:textfield]
           [&::-webkit-inner-spin-button]:appearance-none
           [&::-webkit-outer-spin-button]:appearance-none"
         [class.bg-green-100]="used()[i]"
         [class.text-green-800]="used()[i]"
         [class.border-green-600]="used()[i]"
-        [class.italic]="!fixed()[i]"
+        [class.font-bold]="!fixed()[i]"
       />
     </div>
   }
