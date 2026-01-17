@@ -8,7 +8,7 @@ import { Component, model, signal } from '@angular/core';
 export class BottomListComponent {
 
   strip = model<(number | null)[]>([]);
-  usados = signal<boolean[]>([]);
+  used = signal<boolean[]>([]);
 
   updateValue(index: number, event: Event): void {
     const value = (event.target as HTMLInputElement).value;
@@ -19,11 +19,11 @@ export class BottomListComponent {
     });
   }
 
-  toggleTachado(index: number): void {
-    this.usados.update(t => {
-      const nuevos = [...t];
-      nuevos[index] = !nuevos[index];
-      return nuevos;
+  valueUsed(index: number): void {
+    this.used.update(t => {
+      const news = [...t];
+      news[index] = !news[index];
+      return news;
     });
   }
 }

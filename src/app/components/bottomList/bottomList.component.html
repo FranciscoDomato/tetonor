@@ -6,7 +6,7 @@
         type="number"
         [value]="val ?? ''"
         (input)="updateValue(i, $event)"
-        [class.line-through]="usados()[i]"
+        [class.line-through]="used()[i]"
         class="w-6 h-6 text-center font-bold border-r border-black
                text-xs p-0 bg-transparent focus:outline-none
                [-moz-appearance:textfield]
@@ -16,10 +16,10 @@
 
       <!-- Botón para tachar -->
       <button
-        (click)="toggleTachado(i)"
+        (click)="valueUsed(i)"
         class="mt-1 w-4 h-4 text-[8px] border border-gray-400 rounded
                hover:bg-gray-100 active:scale-95">
-        {{ usados()[i] ? '✓' : 'X' }}
+        {{ used()[i] ? '✓' : 'X' }}
       </button>
     </div>
   }
