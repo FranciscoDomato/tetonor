@@ -3,18 +3,18 @@
     <div class="flex flex-col items-center">
       <input
         type="number"
-        [readonly]="fixed()[i]"
-        [value]="val ?? ''"
+        [readonly]="val.fixed"
+        [value]="val.value ?? ''"
         (input)="updateValue(i, $event)"
         (contextmenu)="valueUsed(i, $event)"
         class="w-6 h-6 text-center border-r text-xs p-0 focus:outline-none
           [-moz-appearance:textfield]
           [&::-webkit-inner-spin-button]:appearance-none
           [&::-webkit-outer-spin-button]:appearance-none"
-        [class.bg-green-100]="used()[i]"
-        [class.text-green-800]="used()[i]"
-        [class.border-green-600]="used()[i]"
-        [class.font-bold]="!fixed()[i]"
+        [class.bg-green-100]="val.used"
+        [class.text-green-800]="val.used"
+        [class.border-green-600]="val.used"
+        [class.font-bold]="!val.fixed"
       />
     </div>
   }

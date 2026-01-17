@@ -1,4 +1,5 @@
 import { Component, model, signal } from '@angular/core';
+import { BottomNumber } from '../../interfaces/number.interfaces';
 
 @Component({
   selector: 'bottom-list',
@@ -7,15 +8,18 @@ import { Component, model, signal } from '@angular/core';
 })
 export class BottomListComponent {
 
-  strip = model.required<(number | null)[]>();
-  used = signal<boolean[]>([]);
-  fixed = signal<boolean[]>([]);
+  inputStrip = model.required<(number | null)[]>();
+  strip = signal<BottomNumber[]>([]);
 
   ngOnInit(){
-    this.fixed.set(
-      this.strip().map(
-        val => val !== null
-      )
+    this.strip.set(
+      this.inputStrip().map( val => {
+        return {
+          value: val,
+          used: false,
+          fixed: val != null
+        }
+      })
     );
   }
 
@@ -23,16 +27,16 @@ export class BottomListComponent {
     const value = (event.target as HTMLInputElement).value;
     this.strip.update(strip => {
       const newStrip = [...strip];
-      newStrip[index] = value === '' ? null : +value;
+      newStrip[index].value = value === '' ? null : +value;
       return newStrip;
     });
   }
 
   valueUsed(index: number, event: MouseEvent): void {
     event.preventDefault()
-    this.used.update(t => {
-      const news = [...t];
-      news[index] = !news[index];
+    this.strip.update(strip => {
+      const news = [...strip];
+      news[index].used = !news[index].used;
       return news;
     });
   }

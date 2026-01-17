@@ -9,9 +9,11 @@
     </div>
     <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
       @for (pair of pairs(); track $index) {
-        <div class="p-2 border border-gray-300 rounded bg-blue-50 text-center text-sm">
-          <span class="font-bold">{{pair[0]}}×{{pair[1]}}</span>
-        </div>
+        <button (click)="removeItem(pair)">
+          <div class="p-2 border border-gray-300 rounded bg-blue-50 text-center text-sm">
+            <span class="font-bold">{{pair.pair[0]}}×{{pair.pair[1]}}</span>
+          </div>
+        </button>
       }
     </div>
   </div>

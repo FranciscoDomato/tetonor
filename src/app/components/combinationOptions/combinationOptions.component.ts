@@ -1,5 +1,6 @@
 import { Component, input, signal } from '@angular/core';
 import { ViewPairsComponent } from "./viewPairs/viewPairs.component";
+import { NumberPair } from '../../interfaces/number.interfaces';
 
 @Component({
   selector: 'combination-options',
@@ -12,25 +13,31 @@ export class CombinationOptionsComponent {
   mostrarProductos = signal<boolean>(true);
   mostrarSumas = signal<boolean>(true);
 
-  getFactorPairs(N: number): [number, number][] {
-    const pairs: [number, number][] = [];
+  getFactorPairs(N: number): NumberPair[] {
+    const pairs: NumberPair[] = [];
 
     for (let i = 1; i <= Math.sqrt(N); i++) {
       if (N % i === 0) {
         const j = N / i;
-        pairs.push([i, j]);
+        pairs.push({
+          pair: [i, j],
+          discarded: false
+        });
       }
     }
 
     return pairs;
   }
 
-  getSumPairs(N: number): [number, number][] {
-    const pairs: [number, number][] = [];
+  getSumPairs(N: number): NumberPair[] {
+    const pairs: NumberPair[] = [];
 
     for (let i = 1; i <= Math.floor(N / 2); i++) {
       const j = N - i;
-      pairs.push([i, j]);
+      pairs.push({
+        pair: [i, j],
+        discarded: false
+      });
     }
 
     return pairs;
