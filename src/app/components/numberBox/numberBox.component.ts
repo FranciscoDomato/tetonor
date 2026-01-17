@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
-import { OptionsModalComponent } from "../optionsModal/optionsModal.component";
-import { CombinationOptionsComponent } from "../combinationOptions/combinationOptions.component";
+import { OptionsModalComponent } from "./optionsModal/optionsModal.component";
+import { CombinationOptionsComponent } from "./combinationOptions/combinationOptions.component";
 
 @Component({
   selector: 'number-box',
