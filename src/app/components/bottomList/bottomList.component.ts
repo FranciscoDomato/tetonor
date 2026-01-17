@@ -7,8 +7,17 @@ import { Component, model, signal } from '@angular/core';
 })
 export class BottomListComponent {
 
-  strip = model<(number | null)[]>([]);
+  strip = model.required<(number | null)[]>();
   used = signal<boolean[]>([]);
+  fixed = signal<boolean[]>([]);
+
+  ngOnInit(){
+    this.fixed.set(
+      this.strip().map(
+        val => val !== null
+      )
+    );
+  }
 
   updateValue(index: number, event: Event): void {
     const value = (event.target as HTMLInputElement).value;
