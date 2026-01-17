@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, model, signal } from '@angular/core';
 
 @Component({
   selector: 'bottom-list',
@@ -7,6 +7,23 @@ import { Component, input } from '@angular/core';
 })
 export class BottomListComponent {
 
-  strip = input.required<(number | null)[]>();
+  strip = model<(number | null)[]>([]);
+  usados = signal<boolean[]>([]);
 
+  updateValue(index: number, event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    this.strip.update(strip => {
+      const newStrip = [...strip];
+      newStrip[index] = value === '' ? null : +value;
+      return newStrip;
+    });
+  }
+
+  toggleTachado(index: number): void {
+    this.usados.update(t => {
+      const nuevos = [...t];
+      nuevos[index] = !nuevos[index];
+      return nuevos;
+    });
+  }
 }
