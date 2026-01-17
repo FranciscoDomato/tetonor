@@ -1,14 +1,16 @@
-import { Component, input } from '@angular/core';
-import { Onclick } from '../../../../../03-gifs-app/src/app/gifs/interfaces/giphy.interfaces';
+import { Component, input, signal } from '@angular/core';
+import { ViewPairsComponent } from "./viewPairs/viewPairs.component";
 
 @Component({
   selector: 'combination-options',
-  imports: [],
+  imports: [ViewPairsComponent],
   templateUrl: './combinationOptions.component.html',
 })
 export class CombinationOptionsComponent {
 
   number = input.required<number>();
+  mostrarProductos = signal<boolean>(true);
+  mostrarSumas = signal<boolean>(true);
 
   getFactorPairs(N: number): [number, number][] {
     const pairs: [number, number][] = [];

@@ -1,0 +1,25 @@
+@if (mostrarElementos()) {
+  <div class="p-4">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-xl font-bold">{{title()}}</h3>
+      <button class="btn btn-sm btn-outline btn-error"
+              (click)="mostrarElementos.set(false)">
+        {{ removeElements() }}
+      </button>
+    </div>
+    <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
+      @for (pair of pairs(); track $index) {
+        <div class="p-2 border border-gray-300 rounded bg-blue-50 text-center text-sm">
+          <span class="font-bold">{{pair[0]}}×{{pair[1]}}</span>
+        </div>
+      }
+    </div>
+  </div>
+} @else {
+  <div class="p-4">
+    <button class="btn btn-sm btn-outline btn-success"
+            (click)="mostrarElementos.set(true)">
+      ↶ Mostrar Productos
+    </button>
+  </div>
+}

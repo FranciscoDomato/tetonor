@@ -1,21 +1,15 @@
-<div class="p-4">
-  <h3 class="text-xl font-bold mb-4">Pares que multiplican a {{number()}}</h3>
-  <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
-    @for (pair of getFactorPairs(number()); track $index) {
-      <div class="p-2 border border-gray-300 rounded bg-blue-50 text-center text-sm">
-        <span class="font-bold">{{pair[0]}}×{{pair[1]}}</span>
-      </div>
-    }
-  </div>
-</div>
+<view-pairs
+  [title]="`Pares que multiplican a ${number()}`"
+  removeElements="Quitar productos"
+  recoverItems="Mostrar productos"
+  [pairs]="getFactorPairs(number())"
+  [targetNumber]="number()"
+/>
 
-<div class="p-4">
-  <h3 class="text-xl font-bold mb-4">Pares que suman a {{number()}}</h3>
-  <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
-    @for (pair of getSumPairs(number()); track $index) {
-      <div class="p-2 border border-gray-300 rounded bg-green-50 text-center text-sm">
-        <span class="font-bold">{{pair[0]}}+{{pair[1]}}</span>
-      </div>
-    }
-  </div>
-</div>
+<view-pairs
+  [title]="`Pares que suman a ${number()}`"
+  removeElements="Quitar sumas"
+  recoverItems="Mostrar sumas"
+  [pairs]="getSumPairs(number())"
+  [targetNumber]="number()"
+/>
