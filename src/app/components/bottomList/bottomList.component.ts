@@ -19,7 +19,8 @@ export class BottomListComponent {
     });
   }
 
-  valueUsed(index: number): void {
+  valueUsed(index: number, event: MouseEvent): void {
+    event.preventDefault()
     this.used.update(t => {
       const news = [...t];
       news[index] = !news[index];

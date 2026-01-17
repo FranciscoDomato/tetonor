@@ -1,6 +1,8 @@
 # TODO List:
 
-- Hacer que no se vea horrible
+- Cambiar el metodo de tachado de la lista de numeros - OK
+- Imposibilitar la modificación de los numeros de la lista
+- Cambio de tipografia entre numeros agregados y originales
 - Calculadora de posibilidades para cada numero
 - Hacer lindo este readme
 - Menu de numeros
@@ -8,3 +10,5 @@
 - Guardar historial
 - Explicacion de como jugar
 - Subir a github pages
+- Deteccion de errores
+- Automatización de tachado de la lista de numeros
