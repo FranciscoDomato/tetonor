@@ -1,14 +1,34 @@
-# TODO List:
+# 🧩 Tetonor
 
-- Cambiar el metodo de tachado de la lista de numeros - OK
-- Imposibilitar la modificación de los numeros de la lista - OK
-- Cambio de tipografia entre numeros agregados y originales - OK
-- Calculadora de posibilidades para cada numero - OK
-- Hacer lindo este readme
-- Menu de numeros
-- API con juegos nuevos
-- Guardar historial
-- Explicacion de como jugar
-- Subir a github pages
-- Deteccion de errores
-- Automatización de tachado de la lista de numeros
+Un juego de lógica numérica similar a Sudoku, desarrollado en Angular como proyecto de práctica para estudiar y practicar.
+
+## 🎯 Objetivo del Proyecto
+
+Este proyecto tiene un doble propósito:
+1. **Jugar Tetonor** - Un desafiante juego de lógica donde los jugadores deben completar una cuadrícula usando operaciones matemáticas
+2. **Aprender Angular** - Implementación práctica de mis estudios en un proyecto real
+
+## 🚦 Cómo Ejecutar
+
+```bash
+git clone https://github.com/tu-usuario/tetonor-angular.git
+
+npm install
+
+ng serve
+```
+
+## TODO List:
+
+- ✅ Cambiar método de tachado de números
+- ✅ Bloquear modificación de números originales  
+- ✅ Diferencia visual números agregados vs originales
+- ✅ Calculadora de posibilidades para cada numero
+- ✅ Escribir este README
+- Menú de partidas
+- API para nuevos juegos
+- Guardar historial (localStorage)
+- Tutorial cómo jugar
+- Subir a GitHub Pages
+- Detección de errores automática
+- Automatizar tachado de lista
