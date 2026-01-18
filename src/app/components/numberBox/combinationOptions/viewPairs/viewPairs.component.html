@@ -7,10 +7,10 @@
         {{ removeElements() }}
       </button>
     </div>
-    <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
+    <div class="grid grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-2">
       @for (pair of internalPairs() | numberPairSort; track $index; let i = $index) {
         <button (click)="removeItem(i)">
-          <div class="p-2 border border-gray-300 rounded text-center text-sm"
+          <div class="p-2 border border-gray-300 rounded text-center text-xs"
               [class.bg-red-100]="pair.discarded"
               [class.border-red-400]="pair.discarded"
               [class.text-red-800]="pair.discarded"
@@ -27,7 +27,7 @@
   <div class="p-4">
     <button class="btn btn-sm btn-outline btn-success"
             (click)="mostrarElementos.set(true)">
-      ↶ Mostrar Productos
+      {{ recoverItems() }}
     </button>
   </div>
 }

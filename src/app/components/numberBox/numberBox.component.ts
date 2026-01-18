@@ -1,14 +1,13 @@
-import { Component, input } from '@angular/core';
-import { OptionsModalComponent } from "./optionsModal/optionsModal.component";
-import { CombinationOptionsComponent } from "./combinationOptions/combinationOptions.component";
+import { Component, input, output } from '@angular/core';
 
 @Component({
   selector: 'number-box',
-  imports: [OptionsModalComponent, CombinationOptionsComponent],
+  imports: [],
   templateUrl: './numberBox.component.html',
 })
 export class NumberBoxComponent {
 
   num = input.required<number>();
 
+  numberClicked = output<number>()
 }

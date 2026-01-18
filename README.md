@@ -25,7 +25,8 @@ ng serve
 - ✅ Diferencia visual números agregados vs originales
 - ✅ Calculadora de posibilidades para cada numero
 - ✅ Escribir este README
-- Menú de partidas
+- ✅ Juego visible al calcular
+- Menú de partidas en un sidebar a la izquierda
 - API para nuevos juegos
 - Guardar historial (localStorage)
 - Tutorial cómo jugar

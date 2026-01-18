@@ -19,8 +19,11 @@ export class ViewPairsComponent {
   pairs = input.required<NumberPair[]>();
   internalPairs = signal<NumberPair[]>([]);
 
-  ngOnInit() {
-    this.internalPairs.set([...this.pairs()]);
+  constructor() {
+    effect(() => {
+      const newPairs = this.pairs();
+      this.internalPairs.set(newPairs.map(pair => ({ ...pair })));
+    });
   }
 
   removeItem(i: number) {
