@@ -1,6 +1,6 @@
 import { Component, effect, input, model, signal } from '@angular/core';
-import { NumberPair } from '../../../../interfaces/number.interfaces';
-import { NumberPairSortPipe } from '../../../../pipes/number-pair-sort.pipe';
+import { NumberPair } from '../../../interfaces/number.interfaces';
+import { NumberPairSortPipe } from '../../../pipes/number-pair-sort.pipe';
 
 @Component({
   selector: 'view-pairs',

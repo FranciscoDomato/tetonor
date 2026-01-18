@@ -26,6 +26,7 @@ ng serve
 - ✅ Calculadora de posibilidades para cada numero
 - ✅ Escribir este README
 - ✅ Juego visible al calcular
+- Menu de notas en el panel de la derecha
 - Menú de partidas en un sidebar a la izquierda
 - API para nuevos juegos
 - Guardar historial (localStorage)

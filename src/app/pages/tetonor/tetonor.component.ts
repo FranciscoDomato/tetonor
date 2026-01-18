@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { NumberBoxComponent } from "../../components/numberBox/numberBox.component";
 import { BottomListComponent } from "../../components/bottomList/bottomList.component";
-import { CombinationOptionsComponent } from "../../components/numberBox/combinationOptions/combinationOptions.component";
+import { CombinationOptionsComponent } from "../../components/combinationOptions/combinationOptions.component";
 
 @Component({
   selector: 'app-tetonor',
