@@ -8,10 +8,16 @@
       </button>
     </div>
     <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
-      @for (pair of pairs(); track $index) {
-        <button (click)="removeItem(pair)">
-          <div class="p-2 border border-gray-300 rounded bg-blue-50 text-center text-sm">
-            <span class="font-bold">{{pair.pair[0]}}×{{pair.pair[1]}}</span>
+      @for (pair of internalPairs() | numberPairSort; track $index; let i = $index) {
+        <button (click)="removeItem(i)">
+          <div class="p-2 border border-gray-300 rounded text-center text-sm"
+              [class.bg-red-100]="pair.discarded"
+              [class.border-red-400]="pair.discarded"
+              [class.text-red-800]="pair.discarded"
+              [class.bg-blue-50]="!pair.discarded">
+            <span class="font-bold">
+              {{pair.pair[0]}} {{simbol()}} {{pair.pair[1]}}
+            </span>
           </div>
         </button>
       }

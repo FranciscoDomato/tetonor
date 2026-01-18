@@ -1,22 +1,34 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, effect, input, model, signal } from '@angular/core';
 import { NumberPair } from '../../../../interfaces/number.interfaces';
+import { NumberPairSortPipe } from '../../../../pipes/number-pair-sort.pipe';
 
 @Component({
   selector: 'view-pairs',
-  imports: [],
+  imports: [NumberPairSortPipe],
   templateUrl: './viewPairs.component.html',
 })
 export class ViewPairsComponent {
 
   mostrarElementos = signal<boolean>(true);
   targetNumber = input<number>(0);
-  title = input<string>('');
-  removeElements = input<string>('');
-  recoverItems = input<string>('');
+  title = input<string>('Pares');
+  removeElements = input<string>('Quitar elementos');
+  recoverItems = input<string>('Mostrar elementos');
+  simbol = input<string>('+');
 
-  pairs = input<NumberPair[]>([]);
+  pairs = input.required<NumberPair[]>();
+  internalPairs = signal<NumberPair[]>([]);
 
-  removeItem(pair: NumberPair) {
-    console.log(pair)
+  ngOnInit() {
+    this.internalPairs.set([...this.pairs()]);
+  }
+
+  removeItem(i: number) {
+    console.log(this.pairs())
+    this.internalPairs.update(current => {
+      const newStrip = [...current];
+      newStrip[i].discarded = !current[i].discarded;
+      return newStrip;
+    });
   }
 }
