@@ -1,6 +1,6 @@
 import { Component, input, signal } from '@angular/core';
 import { ViewPairsComponent } from "./viewPairs/viewPairs.component";
-import { NumberPair } from '../../interfaces/number.interfaces';
+import { NumberPair } from '../../../interfaces/number.interfaces';
 
 @Component({
   selector: 'combination-options',

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CombinationOptionsComponent } from "../combinationOptions/combinationOptions.component";
+import { CombinationOptionsComponent } from './combinationOptions/combinationOptions.component';
 import { NotepadComponent } from "./notepad/notepad.component";
 import { TabMenuCalculatorComponent } from "./calculator/calculator.component";
 
