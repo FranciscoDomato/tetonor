@@ -30,6 +30,7 @@ ng serve
 - Menú de partidas en un sidebar a la izquierda
 - API para nuevos juegos
 - Guardar historial (localStorage)
+- Agregar bug por el que no se pueden descartar pares
 - Tutorial cómo jugar
 - Subir a GitHub Pages
 - Detección de errores automática

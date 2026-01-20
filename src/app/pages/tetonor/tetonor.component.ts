@@ -1,11 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { NumberBoxComponent } from "../../components/numberBox/numberBox.component";
 import { BottomListComponent } from "../../components/bottomList/bottomList.component";
-import { CombinationOptionsComponent } from "../../components/combinationOptions/combinationOptions.component";
+import { TabMenuComponent } from "../../components/tab-menu/tab-menu.component";
 
 @Component({
   selector: 'app-tetonor',
-  imports: [NumberBoxComponent, BottomListComponent, CombinationOptionsComponent],
+  imports: [NumberBoxComponent, BottomListComponent, TabMenuComponent],
   templateUrl: './tetonor.component.html',
 })
 export class TetonorComponent {
@@ -21,5 +21,5 @@ export class TetonorComponent {
     null, null, 2, 3, 3, 3, null, 6, null, 8, 12, 14, null, 16, null, 21
   ];
 
-  forCalculateCombinations = signal<number>(0);
+  forCalculateCombinations = signal<number>(this.gridNumbers[0]);
 }

@@ -1,0 +1,9 @@
+<div class="card bg-base-100 shadow-xl w-full max-w-4xl mx-auto my-4">
+  <textarea
+    [(ngModel)]="content"
+    placeholder="Escribe tus notas aquí..."
+    class="textarea textarea-bordered w-full h-96 font-mono resize-y"
+    (input)="autoSave()"
+    spellcheck="true">
+  </textarea>
+</div>

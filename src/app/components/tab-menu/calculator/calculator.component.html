@@ -1,0 +1,37 @@
+<div class="card bg-base-200 w-72 mx-auto mt-10">
+  <div class="card-body p-4">
+    <!-- Pantalla -->
+    <div class="bg-base-100 rounded p-3 mb-3 text-right">
+      <div class="text-xs opacity-50 min-h-5">{{ expression || ' ' }}</div>
+      <div class="text-2xl font-bold overflow-x-auto">{{ display }}</div>
+    </div>
+
+    <!-- Teclado 5x4 compacto -->
+    <div class="grid grid-cols-4 gap-1">
+      <button class="btn btn-xs btn-error h-10" (click)="clear()">C</button>
+      <button class="btn btn-xs btn-secondary h-10" (click)="backspace()">⌫</button>
+      <button class="btn btn-xs btn-secondary h-10" (click)="squareRoot()">√</button>
+      <button class="btn btn-xs btn-secondary h-10" (click)="power(2)">x²</button>
+
+      <button class="btn btn-xs h-10" (click)="addNumber(7)">7</button>
+      <button class="btn btn-xs h-10" (click)="addNumber(8)">8</button>
+      <button class="btn btn-xs h-10" (click)="addNumber(9)">9</button>
+      <button class="btn btn-xs btn-secondary h-10" (click)="addOperator('/')">/</button>
+
+      <button class="btn btn-xs h-10" (click)="addNumber(4)">4</button>
+      <button class="btn btn-xs h-10" (click)="addNumber(5)">5</button>
+      <button class="btn btn-xs h-10" (click)="addNumber(6)">6</button>
+      <button class="btn btn-xs btn-secondary h-10" (click)="addOperator('*')">×</button>
+
+      <button class="btn btn-xs h-10" (click)="addNumber(1)">1</button>
+      <button class="btn btn-xs h-10" (click)="addNumber(2)">2</button>
+      <button class="btn btn-xs h-10" (click)="addNumber(3)">3</button>
+      <button class="btn btn-xs btn-secondary h-10" (click)="addOperator('-')">-</button>
+
+      <button class="btn btn-xs h-10" (click)="addNumber(0)">0</button>
+      <button class="btn btn-xs h-10" (click)="addDecimal()">.</button>
+      <button class="btn btn-xs btn-primary h-10" (click)="calculate()">=</button>
+      <button class="btn btn-xs btn-secondary h-10" (click)="addOperator('+')">+</button>
+    </div>
+  </div>
+</div>
